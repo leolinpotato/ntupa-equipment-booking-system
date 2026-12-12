@@ -1,5 +1,5 @@
 import React from 'react';
-import Filter from '../components/filter.js'
+import Filter from '../components/filter.jsx'
 import '../css/displayEquipment.css'
 
 const DisplayEquipment = ({type, props}) => {

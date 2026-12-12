@@ -26,13 +26,12 @@ React-router-dom	用 useNavigate 來跳轉網址
 Antd 			呼叫一些好看的 UI
 Axios 			middleware
 Express 			後端 server
-Nodemon 		自動 restart server
-Babel			版本管理
+Node.js		後端執行環境與自動重啟
+Vite			前端開發與建置
 Mongoose		Database
 ## 安裝步驟
-1. 在 `final` 目錄執行 `yarn`
-2. 在 `final/frontend` 目錄執行 `yarn`
-3. 在 `final/backend` 目錄執行 `yarn`
-4. 在 `final/backend` 目錄修改 `.env.defaults`
-5. 在 `final/backend` 目錄執行 `yarn server`
-6. 在 `final/frontend` 目錄執行 `yarn start`
+1. 安裝 Node.js 24 並在專案根目錄執行 `npm ci`。
+2. 在環境變數或 `backend/.env` 設定 `MONGO_URL`（MongoDB 4.4 或更新版本）。
+3. 執行 `npm run server` 啟動後端，再執行 `npm start` 啟動前端。
+
+執行 `npm test` 測試前端。正式環境先執行 `npm run build`，再執行 `npm run deploy`。

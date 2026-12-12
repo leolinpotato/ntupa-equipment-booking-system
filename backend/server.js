@@ -1,43 +1,29 @@
-import express from 'express'
-import mongoose from 'mongoose'
-import dotenv from 'dotenv-defaults'
-import cors from 'cors'
-import bodyParser from 'body-parser'
-import routes from './routes/index'
-import Request from './models/Request'
-import attr from './models/attr'
-import init from './init'
-import path from "path"
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import routes from './routes/index.js';
+import init from './init.js';
 
+const production = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 const app = express();
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 app.use('/', routes);
 
-if(process.env.NODE_ENV === "production"){
-  const __dirname = path.resolve();
-  app.use(express.static(path.join(__dirname, "../frontend", "build")));
-  app.get("/*", function(req, res){
-    res.sendFile(path.join(__dirname, "../frontend", "build", "index.html"));
-  });
+if (production) {
+  const build = fileURLToPath(new URL('../frontend/build/', import.meta.url));
+  app.use(express.static(build));
+  app.get('/{*splat}', (_, res) => res.sendFile(path.join(build, 'index.html')));
+} else {
+  app.get('/', (_, res) => res.send('init server'));
 }
 
-const port = process.env.PORT || 4001;
-
-app.listen(port, () => {
-	console.log(`listening on ${port}`);
-});
-
-app.get('/', (req, res) => {
-	res.send('init server');
-});
-
-dotenv.config();
+if (!process.env.MONGO_URL) throw new Error('MONGO_URL is required');
 mongoose.set('strictQuery', true);
-mongoose.connect(process.env.MONGO_URL).then( async(res)=>{
-	await Request.deleteMany({});
-	await attr.deleteMany({});
-	await init();
-	console.log('db success');
-})
+await mongoose.connect(process.env.MONGO_URL);
+await init();
 
+const port = process.env.PORT || 4001;
+app.listen(port, () => console.log(`listening on ${port}`));
