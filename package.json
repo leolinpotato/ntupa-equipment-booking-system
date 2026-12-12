@@ -1,19 +1,13 @@
 {
-  "name": "final_project",
-  "version": "1.0.0",
-  "main": "index.js",
-  "repository": "git@github.com:leolinpotato/wp_final_project.git",
-  "author": "羅煜翔 <yuxiang@yuxiang.local>",
-  "license": "MIT",
+  "name": "ntupa-equipment-booking-system",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "engines": {"node": "^22.13.0 || ^24.0.0"},
   "scripts": {
-    "start": "cd frontend && yarn start",
-    "server": "cd backend && yarn server",
-    "install:prod": "cd frontend && yarn install --freeze-lockfile && cd ../backend && yarn install --freeze-lockfile",
-    "build": "cd frontend && yarn build",
-    "deploy": "cd backend && yarn deploy"
-  },
-  "dependencies": {
-    "@ant-design/icons": "^4.8.0",
-    "antd": "^5.1.2"
+    "start": "npm run start -w frontend",
+    "server": "npm run server -w backend",
+    "build": "npm run build -w frontend",
+    "test": "npm run test -w frontend",
+    "deploy": "npm run deploy -w backend"
   }
 }

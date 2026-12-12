@@ -1,6 +1,6 @@
 import {Router} from 'express';
-import Request from '../models/Request'
-import attr from '../models/attr'
+import Request from '../models/Request.js'
+import attr from '../models/attr.js'
 const router = Router();
 
 router.get('/reqHandle', async (req, res) => {
